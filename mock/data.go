@@ -221,6 +221,11 @@ type Data struct {
 		Data   []api.ZgpConnectivityGet `json:"data"`
 		Errors []api.Error              `json:"errors"`
 	} `json:"zgp_connectivities"`
+	// client.GetZigbeeConnectivities()
+	GetZigbeeConnectivities *struct {
+		Data   []api.ZigbeeConnectivityGet `json:"data"`
+		Errors []api.Error                 `json:"errors"`
+	} `json:"zigbee_connectivities"`
 	// client.GetZigbeeDeviceDiscoveries()
 	GetZigbeeDeviceDiscoveries *struct {
 		Data   []api.ZigbeeDeviceDiscoveryGet `json:"data"`

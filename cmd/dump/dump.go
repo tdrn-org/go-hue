@@ -146,6 +146,8 @@ func dumpAll(ctx context.Context, client hue.BridgeClient, data *mock.Data) {
 	//data.GetWifiConnectivities = dumpResponse(client.GetWifiConnectivities(ctx)).JSON200
 	// client.GetZgpConnectivities()
 	data.GetZgpConnectivities = dumpResponse(client.GetZgpConnectivities(ctx)).JSON200
+	// client.GetZigbeeConnectivities()
+	data.GetZigbeeConnectivities = dumpResponse(client.GetZigbeeConnectivities(ctx)).JSON200
 	// client.GetZigbeeDeviceDiscoveries()
 	data.GetZigbeeDeviceDiscoveries = dumpResponse(client.GetZigbeeDeviceDiscoveries(ctx)).JSON200
 	// client.GetZones()
@@ -215,6 +217,10 @@ func (m *masquerader) maskField(name string, value reflect.Value) {
 	switch name {
 	case "Name":
 		value.Set(reflect.ValueOf(m.nameAlias(value.String())))
+	case "MacAddress":
+		value.Set(reflect.ValueOf("00:00:00:00:00:00:00:00"))
+	case "ExtendedPanId":
+		value.Set(reflect.ValueOf("0000000000000000"))
 	}
 }
 

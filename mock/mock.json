@@ -5442,6 +5442,130 @@
     "data": [],
     "errors": []
   },
+  "zigbee_connectivities": {
+    "data": [
+      {
+        "id": "0f01e4a0-9694-489e-a081-eb16262fee5f",
+        "id_v1": "/lights/2",
+        "owner": {
+          "rid": "b9e3eca4-c718-4445-9833-aa5f349c8219",
+          "rtype": "device"
+        },
+        "status": "connectivity_issue",
+        "type": "zigbee_connectivity"
+      },
+      {
+        "id": "223e1cfe-8876-4998-9dce-53290bcbb15f",
+        "id_v1": "/lights/3",
+        "owner": {
+          "rid": "da699f9a-1098-484f-99af-8de24cb9b44f",
+          "rtype": "device"
+        },
+        "status": "connected",
+        "type": "zigbee_connectivity"
+      },
+      {
+        "id": "2255d394-2d68-41f4-a51b-84f93d160303",
+        "id_v1": "/lights/9",
+        "owner": {
+          "rid": "549995d5-a934-4469-ba27-6d1391633ff8",
+          "rtype": "device"
+        },
+        "status": "connected",
+        "type": "zigbee_connectivity"
+      },
+      {
+        "id": "35aa51eb-42d3-4040-92f3-6ce5a033dd87",
+        "id_v1": "/lights/7",
+        "owner": {
+          "rid": "4e16129d-464c-48fc-9193-6264e463e3df",
+          "rtype": "device"
+        },
+        "status": "disconnected",
+        "type": "zigbee_connectivity"
+      },
+      {
+        "id": "733aeb83-0087-4b90-b33c-a4f130e745c9",
+        "id_v1": "/sensors/4",
+        "owner": {
+          "rid": "92cd53c4-abff-437c-bb21-1733e74c5df5",
+          "rtype": "device"
+        },
+        "status": "connected",
+        "type": "zigbee_connectivity"
+      },
+      {
+        "id": "8aa96ebb-6f88-4a7a-bece-2ab0f0b1adeb",
+        "owner": {
+          "rid": "b090d566-2fd5-4fac-b12c-b23e4d82d349",
+          "rtype": "device"
+        },
+        "status": "connected",
+        "type": "zigbee_connectivity"
+      },
+      {
+        "id": "99210e09-5887-4740-8c4c-27a13fa8524c",
+        "id_v1": "/lights/8",
+        "owner": {
+          "rid": "5c8131ae-c187-4408-98d3-c362c5f777a3",
+          "rtype": "device"
+        },
+        "status": "connected",
+        "type": "zigbee_connectivity"
+      },
+      {
+        "id": "b209ee8c-d232-4b73-90fb-42da5f3b2edf",
+        "id_v1": "/lights/12",
+        "owner": {
+          "rid": "9633d4eb-d7c7-4178-a4e0-98098a47419d",
+          "rtype": "device"
+        },
+        "status": "connected",
+        "type": "zigbee_connectivity"
+      },
+      {
+        "id": "bb9e27ad-bd17-4775-86d2-2be300e79d5f",
+        "id_v1": "/lights/5",
+        "owner": {
+          "rid": "2d64a5dc-c19f-47c9-bb68-1e6391a17a69",
+          "rtype": "device"
+        },
+        "status": "connected",
+        "type": "zigbee_connectivity"
+      },
+      {
+        "id": "df341305-fc87-43f4-908b-bc61a8cd1037",
+        "id_v1": "/lights/11",
+        "owner": {
+          "rid": "5527b2a3-c1b5-4eca-b2e3-94ed5ea9d292",
+          "rtype": "device"
+        },
+        "status": "connected",
+        "type": "zigbee_connectivity"
+      },
+      {
+        "id": "efb41a90-8057-4cdd-8481-27f0e76e3ce6",
+        "id_v1": "/lights/4",
+        "owner": {
+          "rid": "86b46c71-ba47-4deb-99e2-6e5ae5815a8d",
+          "rtype": "device"
+        },
+        "status": "connected",
+        "type": "zigbee_connectivity"
+      },
+      {
+        "id": "f20a90d0-3a8e-434b-8874-f1f51f5b5742",
+        "id_v1": "/lights/6",
+        "owner": {
+          "rid": "a58ff365-eba2-4411-8678-d5ac2c68512b",
+          "rtype": "device"
+        },
+        "status": "connected",
+        "type": "zigbee_connectivity"
+      }
+    ],
+    "errors": []
+  },
   "zigbee_device_discoveries": {
     "data": [
       {

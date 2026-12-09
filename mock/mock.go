@@ -1454,7 +1454,10 @@ func (mock *mockServer) UpdateZgpConnectivity(ctx context.Context, request api.U
 // List zigbee connectivity.
 // (GET /clip/v2/resource/zigbee_connectivity)
 func (mock *mockServer) GetZigbeeConnectivities(ctx context.Context, request api.GetZigbeeConnectivitiesRequestObject) (api.GetZigbeeConnectivitiesResponseObject, error) {
-	response := api.GetZigbeeConnectivities200JSONResponse{}
+	response := api.GetZigbeeConnectivities200JSONResponse{
+		Data:   mockData.GetZigbeeConnectivities.Data,
+		Errors: mockData.GetZigbeeConnectivities.Errors,
+	}
 	return response, nil
 }
 
