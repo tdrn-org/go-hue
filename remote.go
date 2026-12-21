@@ -114,7 +114,7 @@ var remoteDefaultEndpointUrl *url.URL = safeParseUrl("https://api.meethue.com/")
 //
 // [Cloud API]: https://developers.meethue.com/develop/hue-api/remote-authentication-oauth/
 // [Remote Hue API app]: https://developers.meethue.com/my-apps/
-func NewRemoteBridgeLocator(clientId string, clientSecret string, redirectUrl *url.URL, tokenFile string) (*RemoteBridgeLocator, error) {
+func NewRemoteBridgeLocator(clientId, clientSecret string, redirectUrl *url.URL, tokenFile string) (*RemoteBridgeLocator, error) {
 	tokenSource, err := loadRemoteTokenSource(tokenFile)
 	if err != nil {
 		return nil, err
