@@ -4,10 +4,10 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=tdrn-org_go-hue&metric=coverage)](https://sonarcloud.io/summary/new_code?id=tdrn-org_go-hue)
 
 ### Hue API
-The [Hue Smart Home system](https://www.philips-hue.com/) provides a REST [API](https://developers.meethue.com/develop/hue-api-v2/) to access Hue Smart Home bridges to evaluate and control the connected devices. This library provides the Go wrapper for this API. 
+The [Hue Smart Home system](https://www.philips-hue.com/) provides a REST [API](https://developers.meethue.com/develop/hue-api-v2/) to access Hue Smart Home bridges to evaluate and control the connected devices. This module provides a Go wrapper for this API. 
 
 ### Versioning
-The package main version (major.minor) matches the version of the OpenAPI specification the package version is based on.
+The module's main version (major.minor) matches the version of the OpenAPI specification this module version is based on.
 
 ## License & Attribution
 This project is subject to the the Apache License, Version 2.0. See [LICENSE](./LICENSE) information for details.
