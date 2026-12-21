@@ -527,6 +527,27 @@ func (e EventType) Valid() bool {
 	}
 }
 
+// Defines values for GeolocationGetSunTodayDayType.
+const (
+	NormalDay  GeolocationGetSunTodayDayType = "normal_day"
+	PolarDay   GeolocationGetSunTodayDayType = "polar_day"
+	PolarNight GeolocationGetSunTodayDayType = "polar_night"
+)
+
+// Valid indicates whether the value is a known member of the GeolocationGetSunTodayDayType enum.
+func (e GeolocationGetSunTodayDayType) Valid() bool {
+	switch e {
+	case NormalDay:
+		return true
+	case PolarDay:
+		return true
+	case PolarNight:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GroupedLightPutType.
 const (
 	GroupedLightPutTypeGroupedLight GroupedLightPutType = "grouped_light"
@@ -572,6 +593,27 @@ func (e HomekitGetStatus) Valid() bool {
 	case HomekitGetStatusPairing:
 		return true
 	case HomekitGetStatusUnpaired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HomekitGetStatusValues.
+const (
+	HomekitGetStatusValuesPaired   HomekitGetStatusValues = "paired"
+	HomekitGetStatusValuesPairing  HomekitGetStatusValues = "pairing"
+	HomekitGetStatusValuesUnpaired HomekitGetStatusValues = "unpaired"
+)
+
+// Valid indicates whether the value is a known member of the HomekitGetStatusValues enum.
+func (e HomekitGetStatusValues) Valid() bool {
+	switch e {
+	case HomekitGetStatusValuesPaired:
+		return true
+	case HomekitGetStatusValuesPairing:
+		return true
+	case HomekitGetStatusValuesUnpaired:
 		return true
 	default:
 		return false
@@ -818,21 +860,21 @@ func (e LightGetMode) Valid() bool {
 	}
 }
 
-// Defines values for LightGetPowerupDimmingColorMode.
+// Defines values for LightGetPowerupColorMode.
 const (
-	LightGetPowerupDimmingColorModeColor            LightGetPowerupDimmingColorMode = "color"
-	LightGetPowerupDimmingColorModeColorTemperature LightGetPowerupDimmingColorMode = "color_temperature"
-	LightGetPowerupDimmingColorModePrevious         LightGetPowerupDimmingColorMode = "previous"
+	LightGetPowerupColorModeColor            LightGetPowerupColorMode = "color"
+	LightGetPowerupColorModeColorTemperature LightGetPowerupColorMode = "color_temperature"
+	LightGetPowerupColorModePrevious         LightGetPowerupColorMode = "previous"
 )
 
-// Valid indicates whether the value is a known member of the LightGetPowerupDimmingColorMode enum.
-func (e LightGetPowerupDimmingColorMode) Valid() bool {
+// Valid indicates whether the value is a known member of the LightGetPowerupColorMode enum.
+func (e LightGetPowerupColorMode) Valid() bool {
 	switch e {
-	case LightGetPowerupDimmingColorModeColor:
+	case LightGetPowerupColorModeColor:
 		return true
-	case LightGetPowerupDimmingColorModeColorTemperature:
+	case LightGetPowerupColorModeColorTemperature:
 		return true
-	case LightGetPowerupDimmingColorModePrevious:
+	case LightGetPowerupColorModePrevious:
 		return true
 	default:
 		return false
@@ -995,21 +1037,21 @@ func (e MotionGetSensitivityStatus) Valid() bool {
 	}
 }
 
-// Defines values for PowerupDimmingColorMode.
+// Defines values for PowerupColorMode.
 const (
-	PowerupDimmingColorModeColor            PowerupDimmingColorMode = "color"
-	PowerupDimmingColorModeColorTemperature PowerupDimmingColorMode = "color_temperature"
-	PowerupDimmingColorModePrevious         PowerupDimmingColorMode = "previous"
+	PowerupColorModeColor            PowerupColorMode = "color"
+	PowerupColorModeColorTemperature PowerupColorMode = "color_temperature"
+	PowerupColorModePrevious         PowerupColorMode = "previous"
 )
 
-// Valid indicates whether the value is a known member of the PowerupDimmingColorMode enum.
-func (e PowerupDimmingColorMode) Valid() bool {
+// Valid indicates whether the value is a known member of the PowerupColorMode enum.
+func (e PowerupColorMode) Valid() bool {
 	switch e {
-	case PowerupDimmingColorModeColor:
+	case PowerupColorModeColor:
 		return true
-	case PowerupDimmingColorModeColorTemperature:
+	case PowerupColorModeColorTemperature:
 		return true
-	case PowerupDimmingColorModePrevious:
+	case PowerupColorModePrevious:
 		return true
 	default:
 		return false
@@ -1996,6 +2038,7 @@ const (
 	InterpolatedPalette         SupportedGradientMode = "interpolated_palette"
 	InterpolatedPaletteMirrored SupportedGradientMode = "interpolated_palette_mirrored"
 	RandomPixelated             SupportedGradientMode = "random_pixelated"
+	SegmentedPalette            SupportedGradientMode = "segmented_palette"
 )
 
 // Valid indicates whether the value is a known member of the SupportedGradientMode enum.
@@ -2006,6 +2049,8 @@ func (e SupportedGradientMode) Valid() bool {
 	case InterpolatedPaletteMirrored:
 		return true
 	case RandomPixelated:
+		return true
+	case SegmentedPalette:
 		return true
 	default:
 		return false
@@ -2322,6 +2367,9 @@ type ActionGet struct {
 			Effect *SupportedEffects `json:"effect,omitempty"`
 		} `json:"effects,omitempty"`
 
+		// EffectsV2 Effect with optional parameters, as stored in a scene action or palette.
+		EffectsV2 *SceneEffectsV2 `json:"effects_v2,omitempty"`
+
 		// Gradient Basic feature containing gradient properties.
 		Gradient *Gradient `json:"gradient,omitempty"`
 		On       *On       `json:"on,omitempty"`
@@ -2346,6 +2394,9 @@ type ActionPost struct {
 			Effect *SupportedEffects `json:"effect,omitempty"`
 		} `json:"effects,omitempty"`
 
+		// EffectsV2 Effect with optional parameters, as stored in a scene action or palette.
+		EffectsV2 *SceneEffectsV2 `json:"effects_v2,omitempty"`
+
 		// Gradient Basic feature containing gradient properties.
 		Gradient *Gradient `json:"gradient,omitempty"`
 		On       *On       `json:"on,omitempty"`
@@ -2368,8 +2419,17 @@ type ApiResponse struct {
 // BehaviorInstanceGet defines model for BehaviorInstanceGet.
 type BehaviorInstanceGet struct {
 	// Configuration Configuration for this behavior instance.
-	Configuration *map[string]any       `json:"configuration,omitempty"`
-	Dependees     *[]ResourceIdentifier `json:"dependees,omitempty"`
+	Configuration *map[string]any `json:"configuration,omitempty"`
+
+	// Dependees Resources this instance depends on.
+	Dependees *[]struct {
+		// Level Example: critical
+		Level  *string             `json:"level,omitempty"`
+		Target *ResourceIdentifier `json:"target,omitempty"`
+
+		// Type Example: ResourceDependee
+		Type *string `json:"type,omitempty"`
+	} `json:"dependees,omitempty"`
 
 	// Enabled True if the behavior instance is enabled.
 	Enabled *bool `json:"enabled,omitempty"`
@@ -2437,14 +2497,20 @@ type BehaviorScriptGet struct {
 	// IdV1 Clip v1 resource identifier
 	//
 	// Example: /lights/8
-	IdV1     *string `json:"id_v1,omitempty"`
-	Metadata *struct {
+	IdV1 *string `json:"id_v1,omitempty"`
+
+	// MaxNumberInstances Maximum number of instances of this script.
+	MaxNumberInstances *int `json:"max_number_instances,omitempty"`
+	Metadata           *struct {
 		Category *string `json:"category,omitempty"`
 		Name     *string `json:"name,omitempty"`
 	} `json:"metadata,omitempty"`
 
 	// StateSchema JSON schema for state.
 	StateSchema *map[string]any `json:"state_schema,omitempty"`
+
+	// SupportedFeatures Optional features this script supports.
+	SupportedFeatures *[]string `json:"supported_features,omitempty"`
 
 	// TriggerSchema JSON schema for trigger.
 	TriggerSchema *map[string]any `json:"trigger_schema,omitempty"`
@@ -2992,9 +3058,12 @@ type Effects struct {
 // This property is present on lights that support the newer effects engine and allows fine-grained
 // control over effect appearance beyond what the basic `effects` property provides.
 type EffectsV2 struct {
-	// Action Set effect with optional parameters.
+	// Action Set effect with optional parameters. On GET it carries only the effects the light accepts.
 	Action *struct {
 		Effect *SupportedEffects `json:"effect,omitempty"`
+
+		// EffectValues Effects that can be set through action.
+		EffectValues *[]SupportedEffects `json:"effect_values,omitempty"`
 
 		// Parameters Parameters for controlling the appearance of an active effect.
 		Parameters *EffectsV2Parameters `json:"parameters,omitempty"`
@@ -3035,11 +3104,7 @@ type EntertainmentConfigurationGet struct {
 			Index   *int                `json:"index,omitempty"`
 			Service *ResourceIdentifier `json:"service,omitempty"`
 		} `json:"members,omitempty"`
-		Position *struct {
-			X *float32 `json:"x,omitempty"`
-			Y *float32 `json:"y,omitempty"`
-			Z *float32 `json:"z,omitempty"`
-		} `json:"position,omitempty"`
+		Position *EntertainmentPosition `json:"position,omitempty"`
 	} `json:"channels,omitempty"`
 
 	// ConfigurationType Type of entertainment configuration.
@@ -3057,18 +3122,24 @@ type EntertainmentConfigurationGet struct {
 	LightServices *[]ResourceIdentifier `json:"light_services,omitempty"`
 	Locations     *struct {
 		ServiceLocations *[]struct {
-			Positions *[]struct {
-				X *float32 `json:"x,omitempty"`
-				Y *float32 `json:"y,omitempty"`
-				Z *float32 `json:"z,omitempty"`
-			} `json:"positions,omitempty"`
-			Service *ResourceIdentifier `json:"service,omitempty"`
+			// EqualizationFactor Relative equalization factor applied to the entertainment service, to compensate for differences in brightness in the entertainment configuration. Value cannot be 0, writing 0 changes it to lowest possible value.
+			EqualizationFactor *float32 `json:"equalization_factor,omitempty"`
+
+			// Position Same as the first entry of positions.
+			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+			Position  *EntertainmentPosition   `json:"position,omitempty"`
+			Positions *[]EntertainmentPosition `json:"positions,omitempty"`
+			Service   *ResourceIdentifier      `json:"service,omitempty"`
 		} `json:"service_locations,omitempty"`
 	} `json:"locations,omitempty"`
 	Metadata *struct {
 		// Name Human readable name of the configuration.
 		Name *string `json:"name,omitempty"`
 	} `json:"metadata,omitempty"`
+
+	// Name Same as metadata.name.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Name *string `json:"name,omitempty"`
 
 	// Status Status of the entertainment configuration.
 	Status      *EntertainmentConfigurationGetStatus `json:"status,omitempty"`
@@ -3114,6 +3185,8 @@ type EntertainmentConfigurationPutConfigurationType string
 
 // EntertainmentGet defines model for EntertainmentGet.
 type EntertainmentGet struct {
+	Equalizer *bool `json:"equalizer,omitempty"`
+
 	// Id Unique identifier representing a specific resource instance
 	//
 	// Example: 3883f8bf-30a3-445b-ac06-b047d50599df
@@ -3132,8 +3205,9 @@ type EntertainmentGet struct {
 	Proxy *bool `json:"proxy,omitempty"`
 
 	// Renderer Indicates if the device can be used for entertainment streaming.
-	Renderer *bool `json:"renderer,omitempty"`
-	Segments *struct {
+	Renderer          *bool               `json:"renderer,omitempty"`
+	RendererReference *ResourceIdentifier `json:"renderer_reference,omitempty"`
+	Segments          *struct {
 		Configurable *bool `json:"configurable,omitempty"`
 		MaxSegments  *int  `json:"max_segments,omitempty"`
 		Segments     *[]struct {
@@ -3146,6 +3220,18 @@ type EntertainmentGet struct {
 	//
 	// Example: light
 	Type string `json:"type"`
+}
+
+// EntertainmentPosition defines model for EntertainmentPosition.
+type EntertainmentPosition struct {
+	// X Coordinate of a single axis
+	X *float32 `json:"x,omitempty"`
+
+	// Y Coordinate of a single axis
+	Y *float32 `json:"y,omitempty"`
+
+	// Z Coordinate of a single axis
+	Z *float32 `json:"z,omitempty"`
 }
 
 // EntertainmentPut defines model for EntertainmentPut.
@@ -3264,11 +3350,25 @@ type GeolocationGet struct {
 	// IsConfigured True if geolocation is configured.
 	IsConfigured *bool `json:"is_configured,omitempty"`
 
+	// SunToday Info related to today's sun (only available when geolocation has been configured)
+	SunToday *struct {
+		// DayType Example: normal_day
+		DayType *GeolocationGetSunTodayDayType `json:"day_type,omitempty"`
+
+		// SunsetTime time of day at sunset (in local time, and only valid on normal days, see property day_type). Format: `HH:MM:SS`.
+		//
+		// Example: 18:00:00
+		SunsetTime *string `json:"sunset_time,omitempty"`
+	} `json:"sun_today,omitempty"`
+
 	// Type Type of the supported resources
 	//
 	// Example: light
 	Type string `json:"type"`
 }
+
+// GeolocationGetSunTodayDayType Example: normal_day
+type GeolocationGetSunTodayDayType string
 
 // GeolocationPut defines model for GeolocationPut.
 type GeolocationPut struct {
@@ -3282,7 +3382,9 @@ type Gradient struct {
 	Mode *SupportedGradientMode `json:"mode,omitempty"`
 
 	// Points Collection of gradients points. For control of the gradient points through a PUT a minimum of 2 points need to be provided.
-	Points *[]Color `json:"points,omitempty"`
+	Points *[]struct {
+		Color Color `json:"color"`
+	} `json:"points,omitempty"`
 }
 
 // GroupedLightGet defines model for GroupedLightGet.
@@ -3291,7 +3393,22 @@ type GroupedLightGet struct {
 	Alert *struct {
 		ActionValues *[]string `json:"action_values,omitempty"`
 	} `json:"alert,omitempty"`
-	Dimming *Dimming `json:"dimming,omitempty"`
+
+	// Color Empty on GET. Write color through GroupedLightPut.
+	Color *map[string]any `json:"color,omitempty"`
+
+	// ColorTemperature Empty on GET. Write color temperature through GroupedLightPut.
+	ColorTemperature *map[string]any `json:"color_temperature,omitempty"`
+
+	// ColorTemperatureDelta Empty on GET. Write relative color temperature through GroupedLightPut.
+	ColorTemperatureDelta *map[string]any `json:"color_temperature_delta,omitempty"`
+	Dimming               *Dimming        `json:"dimming,omitempty"`
+
+	// DimmingDelta Empty on GET. Write relative dimming through GroupedLightPut.
+	DimmingDelta *map[string]any `json:"dimming_delta,omitempty"`
+
+	// Dynamics Empty on GET. Write transition duration through GroupedLightPut.
+	Dynamics *map[string]any `json:"dynamics,omitempty"`
 
 	// Id Unique identifier representing a specific resource instance
 	//
@@ -3422,6 +3539,9 @@ type HomekitGet struct {
 	// Status Current HomeKit pairing status.
 	Status *HomekitGetStatus `json:"status,omitempty"`
 
+	// StatusValues Possible pairing statuses.
+	StatusValues *[]HomekitGetStatusValues `json:"status_values,omitempty"`
+
 	// Type Type of the supported resources
 	//
 	// Example: light
@@ -3433,6 +3553,9 @@ type HomekitGetAction string
 
 // HomekitGetStatus Current HomeKit pairing status.
 type HomekitGetStatus string
+
+// HomekitGetStatusValues defines model for HomekitGet.StatusValues.
+type HomekitGetStatusValues string
 
 // HomekitPut defines model for HomekitPut.
 type HomekitPut struct {
@@ -3502,6 +3625,35 @@ type LightGet struct {
 		// MirekValid Indication whether the value presented in mirek is valid
 		MirekValid *bool `json:"mirek_valid,omitempty"`
 	} `json:"color_temperature,omitempty"`
+
+	// ColorTemperatureDelta Present on color temperature lights and empty on GET. Write relative color temperature through LightPut.
+	ColorTemperatureDelta *map[string]any `json:"color_temperature_delta,omitempty"`
+
+	// ContentConfiguration Mounting configuration of the light, reported by lights such as wall washers and lightstrips.
+	ContentConfiguration *struct {
+		Association *struct {
+			// Association Example: not_associated
+			Association *string `json:"association,omitempty"`
+		} `json:"association,omitempty"`
+		Order *struct {
+			Configurable *bool `json:"configurable,omitempty"`
+
+			// Order Example: forward
+			Order *string `json:"order,omitempty"`
+
+			// Status Example: set
+			Status *string `json:"status,omitempty"`
+		} `json:"order,omitempty"`
+		Orientation *struct {
+			Configurable *bool `json:"configurable,omitempty"`
+
+			// Orientation Example: vertical
+			Orientation *string `json:"orientation,omitempty"`
+
+			// Status Example: set
+			Status *string `json:"status,omitempty"`
+		} `json:"orientation,omitempty"`
+	} `json:"content_configuration,omitempty"`
 	Dimming *struct {
 		// Brightness Brightness percentage. value cannot be 0, writing 0 changes it to lowest possible brightness
 		Brightness *Brightness `json:"brightness,omitempty"`
@@ -3509,7 +3661,10 @@ type LightGet struct {
 		// MinDimLevel Percentage of the maximum lumen the device outputs on minimum brightness
 		MinDimLevel *float32 `json:"min_dim_level,omitempty"`
 	} `json:"dimming,omitempty"`
-	Dynamics *struct {
+
+	// DimmingDelta Present on dimmable lights and empty on GET. Write relative dimming through LightPut.
+	DimmingDelta *map[string]any `json:"dimming_delta,omitempty"`
+	Dynamics     *struct {
 		// Speed speed of dynamic palette or effect. The speed is valid for the dynamic palette if the status is dynamic_palette or for the corresponding effect listed in status. In case of status none, the speed is not valid
 		Speed *float32 `json:"speed,omitempty"`
 
@@ -3560,7 +3715,9 @@ type LightGet struct {
 		PixelCount *int `json:"pixel_count,omitempty"`
 
 		// Points Collection of gradients points. For control of the gradient points through a PUT a minimum of 2 points need to be provided.
-		Points *[]Color `json:"points,omitempty"`
+		Points *[]struct {
+			Color Color `json:"color"`
+		} `json:"points,omitempty"`
 
 		// PointsCapable Number of color points that gradient lamp is capable of showing with gradience.
 		PointsCapable *int `json:"points_capable,omitempty"`
@@ -3601,20 +3758,20 @@ type LightGet struct {
 
 	// Powerup Feature containing properties to configure powerup behaviour of a lightsource.
 	Powerup *struct {
+		Color *struct {
+			Color            *Color `json:"color,omitempty"`
+			ColorTemperature *struct {
+				// Mirek color temperature in mirek or null when the light color is not in the ct spectrum
+				Mirek *Mirek `json:"mirek,omitempty"`
+			} `json:"color_temperature,omitempty"`
+
+			// Mode State to activate after powerup. Availability of “color_temperature” and “color” modes depend on the capabilities of the lamp. Colortemperature will set the colortemperature to the specified value after power up. When setting color_temperature, the color_temperature property must be included Color will set the color tot he specified value after power up. When setting color mode, the color property must be included Previous will set color to the state it was in before powering off.
+			Mode *LightGetPowerupColorMode `json:"mode,omitempty"`
+		} `json:"color,omitempty"`
+
 		// Configured Indicates if the shown values have been configured in the lightsource.
 		Configured *bool `json:"configured,omitempty"`
 		Dimming    *struct {
-			Color *struct {
-				ColorTemperature *struct {
-					Color *Color `json:"color,omitempty"`
-
-					// Mirek color temperature in mirek or null when the light color is not in the ct spectrum
-					Mirek *Mirek `json:"mirek,omitempty"`
-				} `json:"color_temperature,omitempty"`
-
-				// Mode State to activate after powerup. Availability of “color_temperature” and “color” modes depend on the capabilities of the lamp. Colortemperature will set the colortemperature to the specified value after power up. When setting color_temperature, the color_temperature property must be included Color will set the color tot he specified value after power up. When setting color mode, the color property must be included Previous will set color to the state it was in before powering off.
-				Mode *LightGetPowerupDimmingColorMode `json:"mode,omitempty"`
-			} `json:"color,omitempty"`
 			Dimming *Dimming `json:"dimming,omitempty"`
 
 			// Mode Dimming will set the brightness to the specified value after power up.
@@ -3688,8 +3845,8 @@ type LightGetMetadataFunction string
 // LightGetMode defines model for LightGet.Mode.
 type LightGetMode string
 
-// LightGetPowerupDimmingColorMode State to activate after powerup. Availability of “color_temperature” and “color” modes depend on the capabilities of the lamp. Colortemperature will set the colortemperature to the specified value after power up. When setting color_temperature, the color_temperature property must be included Color will set the color tot he specified value after power up. When setting color mode, the color property must be included Previous will set color to the state it was in before powering off.
-type LightGetPowerupDimmingColorMode string
+// LightGetPowerupColorMode State to activate after powerup. Availability of “color_temperature” and “color” modes depend on the capabilities of the lamp. Colortemperature will set the colortemperature to the specified value after power up. When setting color_temperature, the color_temperature property must be included Color will set the color tot he specified value after power up. When setting color mode, the color property must be included Previous will set color to the state it was in before powering off.
+type LightGetPowerupColorMode string
 
 // LightGetPowerupDimmingMode Dimming will set the brightness to the specified value after power up.
 // When setting mode “dimming”, the dimming property must be included.
@@ -3863,6 +4020,11 @@ type MatterGet struct {
 	MaxFabrics *int               `json:"max_fabrics,omitempty"`
 	Owner      ResourceIdentifier `json:"owner"`
 
+	// SoftwareVersionString Indicates the software version of the matter daemon
+	//
+	// Example: 1.4.2
+	SoftwareVersionString *string `json:"software_version_string,omitempty"`
+
 	// Type Type of the supported resources
 	//
 	// Example: light
@@ -3888,6 +4050,9 @@ type Mirek = int
 
 // MotionAreaCandidateGet defines model for MotionAreaCandidateGet.
 type MotionAreaCandidateGet struct {
+	Capabilities    *[]string `json:"capabilities,omitempty"`
+	Characteristics *[]any    `json:"characteristics,omitempty"`
+
 	// Id Unique identifier representing a specific resource instance
 	//
 	// Example: 3883f8bf-30a3-445b-ac06-b047d50599df
@@ -4016,23 +4181,21 @@ type On struct {
 
 // Powerup Feature containing properties to configure powerup behaviour of a lightsource.
 type Powerup struct {
+	Color *struct {
+		Color            *Color `json:"color,omitempty"`
+		ColorTemperature *struct {
+			// Mirek color temperature in mirek or null when the light color is not in the ct spectrum
+			Mirek *Mirek `json:"mirek,omitempty"`
+		} `json:"color_temperature,omitempty"`
+
+		// Mode State to activate after powerup. Availability of “color_temperature” and “color” modes depend on the capabilities of the lamp. Colortemperature will set the colortemperature to the specified value after power up. When setting color_temperature, the color_temperature property must be included Color will set the color tot he specified value after power up. When setting color mode, the color property must be included Previous will set color to the state it was in before powering off.
+		Mode *PowerupColorMode `json:"mode,omitempty"`
+	} `json:"color,omitempty"`
+
 	// Configured Indicates if the shown values have been configured in the lightsource.
 	Configured *bool `json:"configured,omitempty"`
 	Dimming    *struct {
-		Color *struct {
-			ColorTemperature *struct {
-				Color *Color `json:"color,omitempty"`
-
-				// Mirek color temperature in mirek or null when the light color is not in the ct spectrum
-				Mirek *Mirek `json:"mirek,omitempty"`
-			} `json:"color_temperature,omitempty"`
-
-			// Mode State to activate after powerup. Availability of “color_temperature” and “color” modes depend on the capabilities of the lamp. Colortemperature will set the colortemperature to the specified value after power up. When setting color_temperature, the color_temperature property must be included Color will set the color tot he specified value after power up. When setting color mode, the color property must be included Previous will set color to the state it was in before powering off.
-			Mode *PowerupDimmingColorMode `json:"mode,omitempty"`
-		} `json:"color,omitempty"`
-
-		// Dimming Brightness percentage. value cannot be 0, writing 0 changes it to lowest possible brightness
-		Dimming *Brightness `json:"dimming,omitempty"`
+		Dimming *Dimming `json:"dimming,omitempty"`
 
 		// Mode Dimming will set the brightness to the specified value after power up.
 		// When setting mode “dimming”, the dimming property must be included.
@@ -4053,8 +4216,8 @@ type Powerup struct {
 	Preset *PowerupPreset `json:"preset,omitempty"`
 }
 
-// PowerupDimmingColorMode State to activate after powerup. Availability of “color_temperature” and “color” modes depend on the capabilities of the lamp. Colortemperature will set the colortemperature to the specified value after power up. When setting color_temperature, the color_temperature property must be included Color will set the color tot he specified value after power up. When setting color mode, the color property must be included Previous will set color to the state it was in before powering off.
-type PowerupDimmingColorMode string
+// PowerupColorMode State to activate after powerup. Availability of “color_temperature” and “color” modes depend on the capabilities of the lamp. Colortemperature will set the colortemperature to the specified value after power up. When setting color_temperature, the color_temperature property must be included Color will set the color tot he specified value after power up. When setting color mode, the color property must be included Previous will set color to the state it was in before powering off.
+type PowerupColorMode string
 
 // PowerupDimmingMode Dimming will set the brightness to the specified value after power up.
 // When setting mode “dimming”, the dimming property must be included.
@@ -4316,6 +4479,16 @@ type RoomPut struct {
 	Type *string `json:"type,omitempty"`
 }
 
+// SceneEffectsV2 Effect with optional parameters, as stored in a scene action or palette.
+type SceneEffectsV2 struct {
+	Action *struct {
+		Effect *SupportedEffects `json:"effect,omitempty"`
+
+		// Parameters Parameters for controlling the appearance of an active effect.
+		Parameters *EffectsV2Parameters `json:"parameters,omitempty"`
+	} `json:"action,omitempty"`
+}
+
 // SceneGet defines model for SceneGet.
 type SceneGet struct {
 	// Actions List of actions to be executed synchronously on recall
@@ -4333,17 +4506,29 @@ type SceneGet struct {
 	// IdV1 Clip v1 resource identifier
 	//
 	// Example: /lights/8
-	IdV1     *string            `json:"id_v1,omitempty"`
+	IdV1 *string `json:"id_v1,omitempty"`
+
+	// LastActionsUpdate What last changed the scene actions.
+	LastActionsUpdate *struct {
+		// Source Example: clip
+		Source *string `json:"source,omitempty"`
+	} `json:"last_actions_update,omitempty"`
 	Metadata SceneMetadata      `json:"metadata"`
 	Owner    ResourceIdentifier `json:"owner"`
 
 	// Palette Group of colors that describe the palette of colors to be used when playing dynamics
 	Palette *ScenePalette `json:"palette,omitempty"`
 
+	// Recall Empty on GET. Recall the scene through ScenePut.
+	Recall *map[string]any `json:"recall,omitempty"`
+
 	// Speed Speed of dynamic palette for this scene
 	Speed  float32 `json:"speed"`
 	Status struct {
 		Active *SceneGetStatusActive `json:"active,omitempty"`
+
+		// LastRecall When the scene was last recalled. Absent if it never was.
+		LastRecall *time.Time `json:"last_recall,omitempty"`
 	} `json:"status"`
 	Type SceneGetType `json:"type"`
 }
@@ -4372,6 +4557,7 @@ type ScenePalette struct {
 	Effects          *[]struct {
 		Effect *SupportedEffects `json:"effect,omitempty"`
 	} `json:"effects,omitempty"`
+	EffectsV2 *[]SceneEffectsV2 `json:"effects_v2,omitempty"`
 }
 
 // ScenePost defines model for ScenePost.
@@ -4918,6 +5104,11 @@ type ZigbeeConnectivityPutChannelValue string
 
 // ZigbeeDeviceDiscoveryGet defines model for ZigbeeDeviceDiscoveryGet.
 type ZigbeeDeviceDiscoveryGet struct {
+	Action *struct {
+		// ActionTypeValues Discovery actions that can be started.
+		ActionTypeValues *[]string `json:"action_type_values,omitempty"`
+	} `json:"action,omitempty"`
+
 	// Id Unique identifier representing a specific resource instance
 	//
 	// Example: 3883f8bf-30a3-445b-ac06-b047d50599df
