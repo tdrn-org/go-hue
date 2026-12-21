@@ -5,10 +5,17 @@
 
 ### Hue API
 The [Hue Smart Home system](https://www.philips-hue.com/) provides a REST [API](https://developers.meethue.com/develop/hue-api-v2/) to access Hue Smart Home bridges to evaluate and control the connected devices. This library provides the Go wrapper for this API. 
-It is based on the Hue API's [OpenAPI specification](https://github.com/openhue/openhue-api/) provided by the [OpenHue project](https://www.openhue.io/).
 
 ### Versioning
 The package main version (major.minor) matches the version of the OpenAPI specification the package version is based on.
 
-### License
-This project is subject to the the Apache License, Version 2.0. See LICENSE information for details.
+## License & Attribution
+This project is subject to the the Apache License, Version 2.0. See LICENSE](./LICENSE) information for details.
+
+### Third-Party Notices
+This project is based on the Hue API's [OpenAPI specification](https://github.com/openhue/openhue-api/) provided by the *[OpenHue project](https://www.openhue.io/)**.
+
+* **Component:** HUE OpenAPI Specification (`api/openhue.yaml`)
+* **License:** [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0.html)
+
+The OpenAPI specification file remains under the terms of its license (see above).
