@@ -80,6 +80,17 @@ func (bridge *Bridge) String() string {
 	return fmt.Sprintf("%s:%s (Name: '%s', SW: %s, API: %s, MAC: %s, URL: %s)", bridge.Locator.Name(), bridge.BridgeId, bridge.Name, bridge.SoftwareVersion, bridge.ApiVersion, bridge.HardwareAddress.String(), bridge.Url)
 }
 
+// BridgeClient provides the Hue API functions provided by a bridge.
+type BridgeClient interface {
+	MiddlewareClient
+	ClientInterface
+}
+
+type bridgeClient struct {
+	Client
+	middlewareClient
+}
+
 // BridgeAuthenticator injects the necessary authentication credentials into an bridge API call.
 type BridgeAuthenticator interface {
 	// AuthenticateRequest authenticates the given request.
@@ -200,22 +211,24 @@ func (client *middlewareClient) HttpClient() *http.Client {
 }
 
 func bridgeClientApiName() string {
-	pc, _, _, _ := runtime.Caller(2)
+	pc, _, _, _ := runtime.Caller(3)
 	rawCaller := runtime.FuncForPC(pc).Name()
 	return rawCaller[strings.LastIndex(rawCaller, ".")+1:]
 }
 
-func bridgeClientWrapSystemError(err error) error {
-	return fmt.Errorf("%w %s (cause: %w)", ErrBridgeClientFailure, bridgeClientApiName(), err)
-}
-
-func bridgeClientApiError(response *http.Response) error {
-	switch response.StatusCode {
-	case http.StatusOK:
-		return nil
-	case http.StatusForbidden:
-		return fmt.Errorf("%w %s(...) (status: %s)", ErrNotAuthenticated, bridgeClientApiName(), response.Status)
-	default:
-		return fmt.Errorf("%w %s(...) (status: %s)", ErrHueAPIFailure, bridgeClientApiName(), response.Status)
+func bridgeCheckAPIResponseHandler(authenticator BridgeAuthenticator) func(*http.Response, any) (bool, error) {
+	return func(response *http.Response, apiResponse any) (bool, error) {
+		authenticateResponse, ok := apiResponse.(*api.AuthenticateResponse)
+		if ok {
+			authenticator.Authenticated(authenticateResponse)
+		}
+		switch response.StatusCode {
+		case http.StatusOK:
+			return false, nil
+		case http.StatusForbidden:
+			return false, fmt.Errorf("%w %s(...) (status: %s)", ErrNotAuthenticated, bridgeClientApiName(), response.Status)
+		default:
+			return false, fmt.Errorf("%w %s(...) (status: %s)", ErrHueAPIFailure, bridgeClientApiName(), response.Status)
+		}
 	}
 }

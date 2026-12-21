@@ -14,20 +14,19 @@
  * limitations under the License.
  */
 
+// Package api contains the generated OpenAPI spec objects and functions.
 package api
 
-//go:generate go run -tags=tools ../cmd/build/build.go fetch https://github.com/openhue/openhue-api/releases/download/1.2/openhue.yaml openhue.gen.yaml
-//go:generate go run -tags=tools github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen --config=oapi-codegen-openhue.yaml openhue.gen.yaml
-//go:generate go run -tags=tools ../cmd/build/build.go generate api.gen.go ../hue.gen.go
+//go:generate go run github.com/tdrn-org/go-oapi-tools/cmd/generate generate.conf
 
 import (
 	_ "embed"
 )
 
-// The openhue-api spec yaml file used to generate the API code.
+// The OpenAPI spec yaml file used to generate the API code.
 //
-//go:embed openhue.gen.yaml
-var OpenHueApiSpecYaml []byte
+//go:embed openhue.yaml
+var OpenAPISpecYaml []byte
 
 // The Hue API authentication header key.
 const ApplicationKeyHeader = "hue-application-key"

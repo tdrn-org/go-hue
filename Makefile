@@ -16,6 +16,10 @@ testdeps: deps
 generate: deps
 	go generate ./...
 
+.PHONY: fmt
+fmt:
+	go fmt ./...
+
 .PHONY: tidy
 tidy:
 	go mod verify
@@ -37,7 +41,7 @@ test:
 	go test -v -covermode=atomic -coverpkg=./... -coverprofile=coverage.out ./...
 
 .PHONY: check
-check: generate test lint
+check: generate fmt test lint
 
 .PHONY: clean
 clean:

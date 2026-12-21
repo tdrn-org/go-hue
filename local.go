@@ -153,22 +153,21 @@ func localBridgeHttpClient(bridgeId string, timeout time.Duration) *localBridgeC
 
 func newLocalBridgeHueClient(bridge *Bridge, authenticator BridgeAuthenticator, timeout time.Duration) (BridgeClient, error) {
 	httpClient := localBridgeHttpClient(bridge.BridgeId, timeout)
-	httpClientOpt := func(c *api.Client) error {
-		c.Client = httpClient
-		return nil
-	}
-	apiClient, err := api.NewClientWithResponses(bridge.Url.String(), httpClientOpt)
+	apiClient, err := newClient(bridge.Url,
+		WithHttpClient(httpClient),
+		WithCheckAPIResponseHandler(bridgeCheckAPIResponseHandler(authenticator)),
+		WithRequestEditors(authenticator.AuthenticateRequest))
 	if err != nil {
 		return nil, fmt.Errorf("failed to create Hue API client (cause: %w)", err)
 	}
 	return &bridgeClient{
+		Client: *apiClient,
 		middlewareClient: middlewareClient{
 			bridge:        bridge,
 			url:           bridge.Url,
 			httpClient:    &httpClient.Client,
 			authenticator: authenticator,
 		},
-		apiClient: apiClient,
 	}, nil
 }
 
