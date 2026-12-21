@@ -115,7 +115,7 @@ func Start() BridgeServer {
 	mock.mDNSService = mDNSService
 	go mock.listenAndServe()
 	go mock.announceMDNSService(mDNSServiceCtx)
-	_, err = dnssd.ProbeService(context.Background(), *mock.mDNSService)
+	_, err = dnssd.ProbeService(mDNSServiceCtx, *mock.mDNSService)
 	if err != nil {
 		log.Fatal(err)
 	}
