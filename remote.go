@@ -407,6 +407,7 @@ func (authenticator *RemoteBridgeAuthenticator) EnableLinking(bridge *Bridge) er
 	if err != nil {
 		return fmt.Errorf("failed to send enable linking request (cause: %w)", err)
 	}
+	defer rsp.Body.Close()
 	if rsp.StatusCode != http.StatusOK {
 		return fmt.Errorf("failed to enable linking (status: %s)", rsp.Status)
 	}
